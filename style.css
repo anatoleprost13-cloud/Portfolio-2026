@@ -1,3 +1,68 @@
-@charset "UTF-8";
-/* CSS Document */
+/* ========== RÉGLAGES ========== */
+:root {
+  --typo: "Google Sans", "Figtree", Arial, sans-serif; /* typo des petits textes */
+  --taille: max(13px, 1.05vw);   /* taille des petits textes */
+  /* taille des petits textes */
+  --bleu: #0000ff;
+  --rouge: #ff0000;
+  --contour: .4vw;   /* épaisseur de TOUS les contours (images, cadres, grand texte) */
+}
 
+/* ========== MISE EN PAGE ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: var(--typo); font-size: var(--taille); line-height: 1.2; color: var(--bleu); background: #fff; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+#fond { position: fixed; inset: 0; }
+#fond img, #fond video { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Évite que les vidéos HDR grisent le reste de la page */
+video { dynamic-range-limit: standard; }
+
+/* ========== POSITIONS (mesurées sur ta maquette) ==========
+   left = depuis la gauche, top = depuis le haut */
+#groupe, #mail, #btn-sites { position: fixed; top: 5vh; transform: translateY(-50%); z-index: 10; white-space: nowrap; }
+#groupe    { left: 25.1vw; display: flex; gap: 1.2vw; }
+#mail      { left: 50vw; text-decoration: none; }
+#btn-sites { left: 68.6vw; }
+#mail:hover { color: var(--rouge); text-decoration: underline; }
+#btn-collab:hover, #btn-collab[aria-expanded="true"],
+#btn-sites:hover, #btn-sites[aria-expanded="true"] { color: var(--rouge); text-decoration: underline; }
+
+/* Previous / Next */
+.nav span { position: fixed; top: 38.7vh; transform: translateY(-50%); z-index: 10; }
+.nav img { position: fixed; z-index: 10; background: #fff; object-fit: contain; width: 8.5vw; height: 8.5vw; border: var(--contour) solid; padding: .35vw; }
+#precedent span { left: 1vw; }
+#precedent img  { left: 1vw; top: 40.4vh; }
+#suivant span   { right: 1.15vw; }
+#suivant img    { right: 1.15vw; top: 40.4vh; }
+
+#alerte { position: fixed; left: 1vw; bottom: 1vw; z-index: 25; background: #fff; color: #000; font-size: 14px; padding: .5em; }
+
+/* Cadres blancs (collaborators / websites) */
+.cadre { position: fixed; z-index: 20; width: max-content; max-width: min(28rem, 90vw);
+  max-height: 80vh; overflow: auto; background: #fff; border: var(--contour) solid;
+  padding: .7em .9em; cursor: move; user-select: none; -webkit-user-select: none; touch-action: none; }
+
+/* Le grand texte */
+#bio { position: fixed; inset: 0; z-index: 30; padding: 2rem; overflow: hidden; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; }   /* centré sur la page */
+#bio p { flex: none; text-align: left; color: var(--rouge); line-height: .95; overflow-wrap: normal; padding: var(--contour);
+  /* contour bleu autour des lettres (x2 car la moitié est cachée sous le rouge) */
+  -webkit-text-stroke: calc(var(--contour) * 2) var(--bleu);
+  paint-order: stroke fill; stroke-linejoin: round; }
+
+/* ========== TÉLÉPHONE ========== */
+@media (max-width: 768px), (orientation: portrait) {
+  :root { --taille: 14px; --contour: 3px; }
+  #groupe, #mail, #btn-sites { left: 1rem; top: 1.5rem; }
+  #groupe { gap: .5rem; }
+  #btn-sites { top: 3.2rem; }
+  #mail { top: 4.9rem; }
+  .nav span { top: auto; bottom: calc(34vw + 1.5rem); transform: none; }
+  #precedent img, #suivant img { top: auto; bottom: 1rem; }
+  #precedent img { left: 1rem; }
+  #suivant img { right: 1rem; }
+}
