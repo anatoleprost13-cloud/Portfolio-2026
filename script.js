@@ -258,16 +258,55 @@ function poser(bouton, v) {
   if (img.complete) dimensionner(img);
 }
 
+/* Images et vidéos préparées à l'avance */
+const reserve = new Map();
+function preparer(chemin) {
+  if (!reserve.has(chemin)) {
+    const estVideo = /\.(mp4|webm|mov|m4v)$/i.test(chemin);
+    const media = document.createElement(estVideo ? "video" : "img");
+    if (estVideo) {
+      media.muted = media.defaultMuted = true;
+      media.loop = media.autoplay = media.playsInline = true;
+      media.setAttribute("playsinline", "");
+      media.preload = "auto";
+    } else {
+      media.alt = "";
+    }
+    media.style.position = "absolute";
+    media.style.inset = "0";
+    media.src = chemin;
+    reserve.set(chemin, media);
+  }
+  return reserve.get(chemin);
+}
+
 function afficher() {
   const chemin = fonds[position];
-  $("fond").innerHTML = /\.(mp4|webm|mov|m4v)$/i.test(chemin)
-    ? `<video src="${chemin}" autoplay muted loop playsinline></video>`
-    : `<img src="${chemin}" alt="">`;
-    const video = $("fond").querySelector("video");
-if (video) {
-  video.muted = true;
-  video.play().catch(() => {});
-}
+  const fond = $("fond");
+  const media = preparer(chemin);
+  fond.appendChild(media);   // se pose par-dessus l'ancienne image
+
+  // On n'enlève l'ancienne que quand la nouvelle est prête : plus d'écran blanc
+  const montrer = () => {
+    if (fond.lastElementChild !== media) return;   // on a déjà cliqué ailleurs
+    while (fond.firstElementChild !== media) fond.firstElementChild.remove();
+  };
+  if (media.tagName === "VIDEO") {
+    media.play().catch(() => {});
+    if (media.readyState >= 2) montrer();
+    else media.addEventListener("loadeddata", montrer, { once: true });
+  } else {
+    if (media.complete && media.naturalWidth) montrer();
+    else media.addEventListener("load", montrer, { once: true });
+  }
+
+  // On prépare la suivante et la précédente, et on oublie les autres
+  const voisins = [1, -1].map(pas => fonds[modulo(position + pas, fonds.length)]);
+  voisins.forEach(preparer);
+  [...reserve.keys()]
+    .filter(c => c !== chemin && !voisins.includes(c))
+    .forEach(c => reserve.delete(c));
+
   // La vignette de droite passe à gauche quand on avance
   poser($("precedent"), vignettes[modulo(position, vignettes.length)]);
   poser($("suivant"), vignettes[modulo(position + 1, vignettes.length)]);
