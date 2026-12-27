@@ -1,4 +1,3 @@
-/* ========== RÉGLAGES ========== */
 :root {
   --typo: "Google Sans", "Figtree", Arial, sans-serif; /* typo des petits textes */
   --taille: max(13px, 1.05vw);   /* taille des petits textes */
