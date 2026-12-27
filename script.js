@@ -22,13 +22,13 @@ const FONDS = [
                                           "images/IMG_5602.mp4",
                                            "images/443.mp4",
                                              "images/encore2.jpg",
-                                              "images/top.jpg",
+                                              "images/pluspetit.jpg",
                                               "images/encore5.jpg",
                                                "images/temp.jpg",
                                                 "images/encore9.jpg",
                                                   "images/encore8.jpg",
                                                    "images/encore13.jpg",
-                                                   "images/pluspetit.jpg",
+                                                   "images/top.jpg",
                                                    "images/pluspetit2.jpg",
                                                    "images/encore19.jpg",
                                                    "images/encore16.jpg",
@@ -36,8 +36,6 @@ const FONDS = [
                                                                        "images/dernieres9.jpg",
                                                                          "images/dernieres11.jpg",
                                                                          "images/444.mp4",
-                                                                         "images/56.JPG",
-                                                                               "images/67.jpg",
                                                                         
                                                                       
 
@@ -57,7 +55,6 @@ const NOTES = {
   "images/encore5.jpg": "with Nuno Beijinho and Clara Amaral",
   "images/temp.jpg": "with Paul Sallaud, Samuel Papon and Axelle Pannequin",
   "images/dernieres9.jpg": "with Léo Bidani",
-  "images/67.jpg": "with Velko Kalchev",
 };
 
 // ===== TÉLÉPHONE ET ÉCRANS VERTICAUX =====
