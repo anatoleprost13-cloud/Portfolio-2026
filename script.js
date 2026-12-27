@@ -215,6 +215,10 @@ function choisirFonds() {
   const tel = vertical.matches && FONDS_TEL.length > 0;
   fonds = melanger(tel ? FONDS_TEL : FONDS, generateur(GRAINE_FONDS));
   notes = tel ? NOTES_TEL : NOTES;
+
+  // La liste commence toujours par l'image nommée "top" (top.jpg, top.mp4…)
+  const debut = fonds.findIndex(chemin => /\/top\.\w+$/i.test(chemin));
+  if (debut > 0) fonds = [...fonds.slice(debut), ...fonds.slice(0, debut)];
 }
 choisirFonds();
 
