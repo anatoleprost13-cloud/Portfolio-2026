@@ -263,6 +263,11 @@ function afficher() {
   $("fond").innerHTML = /\.(mp4|webm|mov|m4v)$/i.test(chemin)
     ? `<video src="${chemin}" autoplay muted loop playsinline></video>`
     : `<img src="${chemin}" alt="">`;
+    const video = $("fond").querySelector("video");
+if (video) {
+  video.muted = true;
+  video.play().catch(() => {});
+}
   // La vignette de droite passe à gauche quand on avance
   poser($("precedent"), vignettes[modulo(position, vignettes.length)]);
   poser($("suivant"), vignettes[modulo(position + 1, vignettes.length)]);
